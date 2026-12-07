@@ -40,3 +40,52 @@ These are wall-clock times reported by ComfyUI for each queued job.
 - Rejected in the new set: icon and fishing candidates that contained lettering, a woodland skin with a fake signature in the corner, and skins whose wheel count or turret did not match the sheet.
 - With both models cached, one batch failed with an out-of-memory error in system RAM. Calling `/free` before the next batch fixed it.
 - `TextOverlay` sets `font_size` as a percentage of the strip height, with a maximum of 50%. The page workflows size each text strip to stay within that limit.
+
+
+# Part 2: cloud run
+
+| | |
+|---|---|
+| GPU | NVIDIA A40, 48 GB VRAM (RunPod, on demand) |
+| RAM | 50 GB |
+| ComfyUI | 0.45 (RunPod official template, CUDA 12.8), PyTorch 2.10 |
+| Custom nodes | WanVideoWrapper, WanAnimatePreprocess, VideoHelperSuite, KJNodes, GGUF, Nunchaku, Qwen-TTS, SeedVR2, Easy-Use, rgthree and others (see MODELS.md) |
+
+## Measured times (A40)
+
+Wall-clock time per queued job, as reported by my test runner. Each job is the first run after the previous model group was unloaded, so model loading is included.
+
+| Job | Time |
+|---|---|
+| Wan 2.2 I2V 14B (GGUF Q6) + 4-step distill, 3 s | 83 s |
+| Wan 2.2 I2V + eye-in LoRA, 3 s | 88 s |
+| Wan 2.2 Animate 14B fp8, 16 fps, 832×480 | 313 s |
+| Wan 2.2 Animate, 24 fps, 832×480 | 401 s |
+| Wan 2.2 Animate, 24 fps, 1280×720 HD | 681 s |
+| Wan InfiniteTalk, 3.5 s | 190 s |
+| Wan InfiniteTalk, 9 s | 286 s |
+| Wan InfiniteTalk, 10.7 s | 398 s |
+| LTX-2 19B distilled fp8, image to video with audio, 4.8 s | 103 s |
+| LTX-2 19B dev fp8, audio-sync, 9 s at 1280×1280 | 443 s |
+| Qwen3-TTS VoiceDesign 1.7B, ~11 s of speech | 21 s |
+| Qwen3-TTS two-voice dialogue, 15 s | 37 s |
+| ACE-Step 1.5 XL Turbo, 120 s of music | 33 s |
+| SD 1.5 Juggernaut Reborn | 9 s |
+| Z-Image-Turbo fp8 AIO | 15 s |
+| Z-Image-Turbo GGUF Q4 | 24 s |
+| FLUX.1 dev Nunchaku int4 | 25 s |
+| Qwen-Image Nunchaku int4 (8-step lightning) | 61 s |
+| FLUX.2 [klein] 4B fp8 | 9 s |
+| FLUX.2 [klein] 9B fp8 | 15 s |
+| FLUX.2 [klein] 9B two-image edit | 15 s |
+| Upscale: 4x model only | 6 s |
+| Upscale: Z-Image re-render | 64 s |
+| Upscale: Fluxmania Nunchaku | 76 s |
+| Upscale: SeedVR2 7B | 127 s |
+
+## Notes
+
+- Part 2 was run as a batch: every workflow got a new game-ad prompt and inputs taken from the Part 1 images, then the runner queued them through the ComfyUI API one by one.
+- Voices, the music theme and the driving clips for later workflows were generated first, in the same run, and fed in as inputs.
+- Part 2 pages were laid out with a short Pillow script in the same style as Part 1, because the cloud machine was already shut down.
+- Rejected or not shown: a two-dancer SCAIL clip (the motion clip had only one dancer), and runs that failed on missing files or node version mismatches. They are listed in the test report, not hidden.
