@@ -88,4 +88,67 @@ Wall-clock time per queued job, as reported by my test runner. Each job is the f
 - Part 2 was run as a batch: every workflow got a new game-ad prompt and inputs taken from the Part 1 images, then the runner queued them through the ComfyUI API one by one.
 - Voices, the music theme and the driving clips for later workflows were generated first, in the same run, and fed in as inputs.
 - Part 2 pages were laid out with a short Pillow script in the same style as Part 1, because the cloud machine was already shut down.
-- Rejected or not shown: a two-dancer SCAIL clip (the motion clip had only one dancer), and runs that failed on missing files or node version mismatches. They are listed in the test report, not hidden.
+- Rejected or not shown: runs that failed on missing files or node version mismatches. They are listed under *Test results* below, not hidden. The two-dancer SCAIL clip that failed in the first run (the motion clip had only one dancer) passed in the December rerun with a two-dancer clip.
+
+
+# Part 3: cloud run (December 2026)
+
+| | |
+|---|---|
+| GPU | NVIDIA A40, 48 GB VRAM, 50 GB RAM (RunPod, on demand) |
+| ComfyUI | RunPod template 0.45, updated with `git pull` to the current version on 7 December 2026 |
+| Custom nodes | ComfyUI-Pixaroma, KJNodes, krea2edit and the nodes listed in the tutorial workflows |
+
+## Measured times (A40)
+
+First run of each job, model loading included.
+
+| Job | Time |
+|---|---|
+| TRELLIS.2 4B, image to 3D with PBR textures, decimated to 150k faces | 18.5 min |
+| Pixal3D, image to 3D | 355 s |
+| Pixal3D multi-view (4 images) | 342 s |
+| FLUX 3 [klein], one-image edit | 58 s |
+| FLUX 3 [klein], three relights in one queue | 142 s |
+| FLUX 3 [klein], character sheet | 112 s |
+| Qwen-Image 2.1, one-image edit | 60 s |
+| Qwen-Image 2.1, character sheet | 127 s |
+| Qwen-Image 2.1, team shot from 6 images | 414 s |
+| FLUX.2 [klein] 9B, turnaround (4 views) | 89 s |
+| Krea 2 Turbo, 1 MP / 2K | 30 s / 76 s |
+| Krea 2 + LoRA edits | 128–129 s |
+| Boogu Image Turbo | 43 s |
+| Ming-Image 0.1, ad from two pictures | 113 s |
+| P-H3, creative upscale | 104 s |
+| SCAIL 2, dance transfer | 582 s |
+| MiniMax H3, reference + audio sync (speak / sing) | 191 s / 333 s |
+| MiniMax H3, picture to video / talking picture | 319 s / 390 s |
+| MiniMax H3, timeline in scenes | 849 s |
+| MiniMax Music 3, one song | 340 s |
+
+## Notes
+
+- The run fed my Part 1 images into the tutorial workflows and was meant to replace their prompts too. The prompt swap failed in 37 of the 49 workflows: the Pixaroma prompt node keeps its text in the node's properties, not in its widget value, so those jobs ran with the tutorials' default prompts. The workflows were still tested, but the pages only use outputs where my references carry the result, and every caption says whose prompt it is. Outputs where the default prompt brought in other characters, a mascot or a brand name are not shown.
+- TRELLIS.2 with the tutorial's 700k-face target spent over 40 minutes in the CPU UV unwrap and hit the time limit. With 150k faces it finished in 18.5 minutes.
+- The SCAIL 2 video loader refused the clip when ComfyUI already held other models in RAM (the container limit is 50 GB). It passed after a ComfyUI restart.
+- Pixal3D multi-view: I used a mirrored side view as the "right" view, which gave the tank a second gun. A true right-side view is needed.
+- The Pixaroma *Load 3D* node takes its image from the browser's 3D viewport, so the "3D model to image" workflow cannot run through the API alone.
+- The page images are rendered from the GLB files with a small software renderer, because the cloud machine was already shut down.
+- The cover's hardware line was updated by hand for Parts 2 and 3; the cover workflow in `workflows/pages/` still has the Part 1 text.
+
+# Test results
+
+All workflows from both cloud runs went through the same runner. "OK" means ComfyUI finished the job and wrote the expected files; I then checked every file by eye or by length.
+
+| Run | Jobs | OK | Problems |
+|---|---|---|---|
+| Parts 1–2 of the course (EP01–EP20) | 147 | 124, plus 3 that save no file by design | 3 skipped (paid API nodes); 5 note-only or label-only workflows with no outputs; 8 runs of the interactive Pixaroma editors (3D Builder, Crop, Image Composer, Paint in EP11 and EP13) that return a blank canvas without the browser UI; 2 Qwen3-TTS voice-clone outputs cut short (1.3 s and 1.8 s for 4–5 s lines, EP07 3 and 6); 2 errors (below) |
+| Part 3 of the course (EP21–EP42) | 49 | 48 | 1 error (below); 37 ran with the tutorial's default prompts (see notes) |
+
+Errors that remain:
+
+- **EP07 7, Qwen3-TTS multi-voice dialogue:** "Script and Role Bank are required". The Role Bank inputs do not survive the conversion to API format.
+- **EP02, Nunchaku Z-Image Turbo:** the Nunchaku loader fails with `'NoneType' object has no attribute 'dtype'`, also with the standard text encoder. Looks like a version mismatch between the loader and the model file.
+- **EP33 5, FLUX.2 [klein] 9B "3D model to image":** needs the browser's 3D viewport (see notes).
+
+Fixed during the runs: shifted widget values after node updates (RMBG, SDMatte, SAM3, Qwen3-TTS), a memory check in AudioReact and SCAIL 2, missing audio tracks on input clips, a gated FLUX 3 [klein] repository, and time limits for QwenVL and TRELLIS.2.

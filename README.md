@@ -4,8 +4,9 @@ Selected work by **Matthew Flake**, made in **ComfyUI**.
 
 - **Part 1 (projects 01–12):** still images, generated and laid out on a single local machine with an 8 GB GPU, core nodes only. The page layout is a ComfyUI workflow too.
 - **Part 2 (projects 13–19):** motion, sound and model comparisons, generated on one rented NVIDIA A40 (48 GB) on RunPod, with custom nodes. The heroes are the same characters and products as in Part 1.
+- **Part 3 (projects 20–24):** the models released in the second half of 2026 (3D from one image, new edit models, MiniMax H3 video), tested on the same A40 with the same cast.
 
-📄 **[Download the PDF](matthew-flake-portfolio-2026.pdf)** (22 pages, 1920 × 1080)
+📄 **[Download the PDF](matthew-flake-portfolio-2026.pdf)** (27 pages, 1920 × 1080)
 
 ![Cover](pages/01_cover.png)
 
@@ -87,7 +88,7 @@ Wan 2.2 Animate transfers a reference martial-arts clip onto the courier and ont
 ![Five performances](pages/17_motion_courier.png)
 
 ### 15 · A talking NPC: Fergus the mechanic
-Fergus gets a voice designed from a text description (Qwen3-TTS VoiceDesign), then Wan InfiniteTalk lip-syncs his portrait from the expression sheet. Nova gets her own designed voice for a two-character dialogue. [Talking clip](video/15_fergus_talk.mp4) · [Voice](audio/15_fergus_voice_design.mp3) · [Dialogue](audio/15_fergus_nova_dialogue.mp3) · [Courier line](video/15_courier_talk.mp4)
+Fergus gets a voice designed from a text description (Qwen3-TTS VoiceDesign), then Wan InfiniteTalk lip-syncs his portrait from the expression sheet. Nova gets her own designed voice for a two-character dialogue. [Talking clip](video/15_fergus_talk.mp4) · [Voice](audio/15_fergus_voice_design.mp3) · [Long intro](audio/15_fergus_long_intro.mp3) · [Nova's voice](audio/15_nova_voice_design.mp3) · [Dialogue](audio/15_fergus_nova_dialogue.mp3) · [Courier line](video/15_courier_talk.mp4)
 
 ![Talking NPC](pages/18_talking_npc.png)
 
@@ -111,16 +112,48 @@ Similar game-ad briefs through eight image models (SD 1.5, Z-Image fp8/GGUF, FLU
 
 ![Models and upscalers](pages/22_models_upscale.png)
 
+## Part 3: new models, same cast
+
+![Tank turntable](gifs/20_tank_turntable.gif) ![Courier dance](gifs/24_courier_dance.gif) ![Nova in the greenhouse](gifs/24_nova_greenhouse.gif) ![Fergus, MiniMax H3](gifs/24_fergus_talk_h3.gif)
+
+In Part 3 the reference images are mine (Part 1), but most prompts are the tutorials' defaults. Each caption says which prompts are mine. Outputs where the default prompt brought in someone else's characters or branding are not shown.
+
+### 20 · From one picture to a 3D asset
+The tank and the diffuser become textured 3D models: TRELLIS.2 with PBR textures from one crop of the vehicle sheet, Pixal3D from the packshot, and a Pixal3D multi-view run that shows why the views must be real (a mirrored side view produced a second gun). [Tank GLB](3d/20_tank_trellis2.glb) · [Diffuser GLB](3d/20_diffuser_pixal3d.glb)
+
+![3D assets](pages/23_3d_assets.png)
+
+### 21 · Same character, new edit models
+Turnarounds and sheets of Nova and the nomad courier from one reference each (FLUX.2 [klein] 9B, Qwen-Image 2.1, FLUX 3 [klein]), and one team shot built from six references.
+
+![Character consistency](pages/24_character_consistency.png)
+
+### 22 · One house, every season
+The Part 1 render relit as snow, night and sunset in one FLUX 3 [klein] queue, a Qwen-Image 2.1 winter edit, and the house used as a set for the courier (Krea 2 with an identity-edit LoRA).
+
+![House seasons](pages/25_house_seasons.png)
+
+### 23 · Product shots and detail
+A diffuser from text alone (Krea 2, my prompt), the real Part 1 diffuser with a logo (FLUX 3 [klein]) and in a print ad (Ming-Image 0.1), a photoreal Fergus (Boogu Image, my prompt), a 2K macro (Krea 2, my prompt) and a creative upscale (P-H3).
+
+![Product and detail](pages/26_product_detail.png)
+
+### 24 · The cast in motion
+SCAIL 2 transfers a dance onto the courier (my prompt). MiniMax H3 animates Nova and lip-syncs Fergus and the courier. The H3 scripts were the tutorials' defaults, so the clips here are published without sound. Powered by MiniMax H3. [Dance](video/24_courier_dance_scail2.mp4) · [Fergus](video/24_fergus_talk_h3.mp4) · [Nova, greenhouse](video/24_nova_greenhouse_h3.mp4) · [Nova talking](video/24_nova_talk_h3.mp4) · [Nova, timeline](video/24_nova_timeline_h3.mp4) · [Courier singing](video/24_courier_sing_h3.mp4)
+
+![Cast in motion](pages/27_cast_in_motion.png)
+
 ## What's in this repo
 
 | Folder | Contents |
 |---|---|
-| [`images/`](images) | The 34 Part 1 source images and 18 Part 2 stills (35–52), full resolution, including the three rejected first versions shown on the process page. Each PNG carries its own workflow, so you can drag it into ComfyUI. |
+| [`images/`](images) | The 34 Part 1 source images, 18 Part 2 stills (35–52) and 17 Part 3 stills (53–69), full resolution, including the three rejected first versions shown on the process page. Part 1 PNGs carry their own workflow; Part 2 and 3 PNGs carry the API-format prompt they were made with. |
 | [`workflows/images/`](workflows/images) | One API-format workflow per image (prompt, seed, sampler settings) |
 | [`workflows/pages/`](workflows/pages) | The page-layout workflows (EmptyImage, LoadImage, ImageScale, TextOverlay, ImageCompositeMasked) |
-| [`pages/`](pages) | The fifteen finished pages |
-| [`video/`](video), [`audio/`](audio), [`gifs/`](gifs) | Part 2 clips (MP4 with sound), voice lines and music (MP3), GIF previews |
-| [`TESTED.md`](TESTED.md) | Hardware, software and measured timings |
+| [`pages/`](pages) | All 27 finished pages |
+| [`video/`](video), [`audio/`](audio), [`gifs/`](gifs) | Part 2 clips (MP4 with sound), voice lines and music (MP3), Part 3 clips (MP4, picture only), GIF previews |
+| [`3d/`](3d) | Part 3 models (GLB): the TRELLIS.2 tank with PBR textures and the Pixal3D diffuser |
+| [`TESTED.md`](TESTED.md) | Hardware, software, measured timings and the test results, including what failed |
 | [`MODELS.md`](MODELS.md) | Model files, where to get them, licences |
 
 ## Reproducing
@@ -140,9 +173,10 @@ I write about ComfyUI under this pen name. The companion workflow packs are publ
 
 ## Licence
 
-- Workflow JSON files: [MIT](LICENSE)
-- Images, pages and PDF: [CC BY-NC 4.0](LICENSE-IMAGES.md)
+- Workflow JSON files in `workflows/`: [MIT](LICENSE)
+- Images, pages, video, audio, GIFs, 3D models and the PDF: [CC BY-NC 4.0](LICENSE-IMAGES.md)
+- The models have their own licences, some of them non-commercial. See [MODELS.md](MODELS.md) before reusing anything commercially.
 
-Part 2 workflows are adapted from the free ComfyUI tutorial workflows by [Pixaroma](https://www.youtube.com/@pixaroma); the prompts, inputs and characters are mine. Each Part 2 PNG carries its API-format prompt, so you can drag it into ComfyUI. The MP4 files have no embedded workflow.
+Part 2 and Part 3 use the free ComfyUI tutorial workflows by [Pixaroma](https://www.youtube.com/@pixaroma). The tutorial workflow files are not included here, and the credit for them goes to Pixaroma. In Part 2 the prompts, inputs and characters are mine. In Part 3 the inputs and characters are mine and most prompts are the tutorials' defaults, as marked on each page. Each Part 2 and Part 3 PNG carries the API-format prompt ComfyUI saved with it (the node settings of the tutorial graph), so you can drag it into ComfyUI. The MP4 and GLB files have no embedded workflow.
 
 The characters, vehicles, house and product are original designs made for this collection. None of them is based on an existing game, brand or franchise.

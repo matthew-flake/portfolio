@@ -20,5 +20,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This licence covers the workflow JSON files in workflows/.
-Images, pages and the PDF are licensed separately, see LICENSE-IMAGES.md.
+This licence covers the workflow JSON files in workflows/ (my own Part 1
+image and page workflows). It does not cover the third-party tutorial
+workflows used in Parts 2 and 3, or the models.
+Images, pages, video, audio, GIFs, 3D models and the PDF are licensed
+separately, see LICENSE-IMAGES.md.
