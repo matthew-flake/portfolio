@@ -5,6 +5,7 @@ Selected work by **Matthew Flake**, made in **ComfyUI**.
 - **Part 1 (projects 01–12):** still images, generated and laid out on a single local machine with an 8 GB GPU, core nodes only. The page layout is a ComfyUI workflow too.
 - **Part 2 (projects 13–19):** motion, sound and model comparisons, generated on one rented NVIDIA A40 (48 GB) on RunPod, with custom nodes. The heroes are the same characters and products as in Part 1.
 - **Part 3 (projects 20–24):** the models released in the second half of 2026 (3D from one image, new edit models, MiniMax H3 video), tested on the same A40 with the same cast.
+- **Part 4 (project 25):** four complete 15-second ads (five files, one in two languages), from voice-over and music to keyframes, shots and the end card, all generated in ComfyUI and assembled with a script.
 
 > **AI disclosure.** Every image, page, clip, voice line, music track and 3D model in this repository was generated or edited with generative AI models in ComfyUI. The characters, product, vehicles and house are original and do not depict real people. In line with Art. 50 of the EU AI Act, the PNG, MP4 and MP3 files carry a machine-readable "AI-generated content" note in their metadata (PNG `Description`, MP4/MP3 `comment`), next to the workflow or prompt the PNGs already embed. See [Compliance and licences](#compliance-and-licences).
 
@@ -145,6 +146,22 @@ SCAIL 2 transfers a dance onto the courier (my prompt). MiniMax H3 animates Nova
 
 ![Cast in motion](pages/27_cast_in_motion.png)
 
+## Part 4: 15-second ads
+
+![Lumen](gifs/25_ad_lumen.gif) ![Smocza Iskra](gifs/25_ad_smocza_iskra.gif) ![Ermine Tea](gifs/25_ad_ermine_tea.gif) ![Forest Pals](gifs/25_ad_forest_pals_en.gif)
+
+### 25 · Four ads, one pipeline
+Each ad runs the same chain: a voice-over designed from a text description (Qwen3-TTS VoiceDesign) or a jingle (ACE-Step 1.5), an instrumental track (ACE-Step 1.5), a reference image or character sheet and five keyframes (FLUX.2 [klein] 4B), five 2.92-second shots with sound (LTX-2 19B distilled), and an ffmpeg script that cuts the shots, mixes the audio and adds the end card. 1280 × 720, 25 fps, 15.45 s each.
+
+| Ad | Idea | Voice | Clip |
+|---|---|---|---|
+| Lumen | The diffuser from projects 03 and 16 in a calm morning-to-evening spot | Designed voice (EN) | [MP4](video/25_ad_lumen.mp4) |
+| Smocza Iskra | A hot sauce told through the Wawel Dragon legend | Designed voice (EN) | [MP4](video/25_ad_smocza_iskra.mp4) |
+| Ermine Tea | The ermine steps out of *Lady with an Ermine* for a cup of tea | Designed voice (EN) | [MP4](video/25_ad_ermine_tea.mp4) |
+| Forest Pals / Leśne Ludki | Three toy figures (fox, bunny, bear) with a sung jingle | Jingle (EN and PL) | [EN](video/25_ad_forest_pals_en.mp4) · [PL](video/25_ad_lesne_ludki_pl.mp4) |
+
+Every end card says "AI-generated · Made in ComfyUI". **Lumen, Smocza Iskra, Ermine Tea and Forest Pals / Leśne Ludki are fictional brands made for this portfolio.** They are not affiliated with any company or product of the same or a similar name. The Wawel Dragon is a public-domain folk legend. The Ermine Tea ad starts from a scan of *Lady with an Ermine* by Leonardo da Vinci (public domain, Wikimedia Commons). It is not affiliated with or endorsed by the National Museum in Kraków, which holds the painting. Qwen3-TTS has no Polish voice, so the Polish version uses only the sung jingle. The models are the Part 2 ones listed in [MODELS.md](MODELS.md).
+
 ## What's in this repo
 
 | Folder | Contents |
@@ -153,7 +170,7 @@ SCAIL 2 transfers a dance onto the courier (my prompt). MiniMax H3 animates Nova
 | [`workflows/images/`](workflows/images) | One API-format workflow per Part 1 image (prompt, seed, sampler settings). Parts 2 and 3 used the Pixaroma tutorial workflows, which are not included; their PNGs carry the API prompt instead |
 | [`workflows/pages/`](workflows/pages) | The page-layout workflows for pages 1–15 (EmptyImage, LoadImage, ImageScale, TextOverlay, ImageCompositeMasked). Pages 16–28 were laid out with a short Pillow script in the same style |
 | [`pages/`](pages) | All 28 pages: 27 project pages and the media index |
-| [`video/`](video), [`audio/`](audio), [`gifs/`](gifs) | Part 2 clips (MP4 with sound), voice lines and music (MP3), Part 3 clips (MP4, picture only), GIF previews |
+| [`video/`](video), [`audio/`](audio), [`gifs/`](gifs) | Part 2 clips (MP4 with sound), voice lines and music (MP3), Part 3 clips (MP4, picture only), Part 4 ads (MP4 with sound), GIF previews |
 | [`3d/`](3d) | Part 3 models (GLB): the TRELLIS.2 tank with PBR textures and the Pixal3D diffuser |
 | [`TESTED.md`](TESTED.md) | Hardware, software, measured timings and the test results, including what failed |
 | [`MODELS.md`](MODELS.md) | Model files, where to get them, licences |
