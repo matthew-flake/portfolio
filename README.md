@@ -7,7 +7,7 @@ Selected work by **Matthew Flake**, made in **ComfyUI**.
 - **Part 3 (projects 20–24):** the models released in the second half of 2026 (3D from one image, new edit models, MiniMax H3 video), tested on the same A40 with the same cast.
 - **Part 4 (project 25):** four complete 15-second ads (five files, one in two languages), from voice-over and music to keyframes, shots and the end card, all generated in ComfyUI and assembled with a script.
 
-> **AI disclosure.** Every image, page, clip, voice line, music track and 3D model in this repository was generated or edited with generative AI models in ComfyUI. The characters, product, vehicles and house are original and do not depict real people. In line with Art. 50 of the EU AI Act, the PNG, MP4 and MP3 files carry a machine-readable "AI-generated content" note in their metadata (PNG `Description`, MP4/MP3 `comment`), next to the workflow or prompt the PNGs already embed. See [Compliance and licences](#compliance-and-licences).
+> **AI disclosure.** Every image, page, clip, voice line, music track and 3D model in this repository was generated or edited with generative AI models in ComfyUI. The characters, products, vehicles and house are original and do not depict real people. The only exception is the public-domain painting *Lady with an Ermine* used in project 25. In line with Art. 50 of the EU AI Act, the PNG, MP4 and MP3 files carry a machine-readable "AI-generated content" note in their metadata (PNG `Description`, MP4/MP3 `comment`), next to the workflow or prompt the PNGs already embed. See [Compliance and licences](#compliance-and-licences).
 
 📄 **[Download the PDF](matthew-flake-portfolio-2026.pdf)** (28 pages, 1920 × 1080: the 27 project pages and a last page that links every clip, voice line, music track and 3D model)
 
@@ -156,11 +156,11 @@ Each ad runs the same chain: a voice-over designed from a text description (Qwen
 | Ad | Idea | Voice | Clip |
 |---|---|---|---|
 | Lumen | The diffuser from projects 03 and 16 in a calm morning-to-evening spot | Designed voice (EN) | [MP4](video/25_ad_lumen.mp4) |
-| Smocza Iskra | A hot sauce told through the Wawel Dragon legend | Designed voice (EN) | [MP4](video/25_ad_smocza_iskra.mp4) |
+| Smocza Iskra | A spicy product told through the Wawel Dragon legend | Designed voice (EN) | [MP4](video/25_ad_smocza_iskra.mp4) |
 | Ermine Tea | The ermine steps out of *Lady with an Ermine* for a cup of tea | Designed voice (EN) | [MP4](video/25_ad_ermine_tea.mp4) |
 | Forest Pals / Leśne Ludki | Three toy figures (fox, bunny, bear) with a sung jingle | Jingle (EN and PL) | [EN](video/25_ad_forest_pals_en.mp4) · [PL](video/25_ad_lesne_ludki_pl.mp4) |
 
-Every end card says "AI-generated · Made in ComfyUI". **Lumen, Smocza Iskra, Ermine Tea and Forest Pals / Leśne Ludki are fictional brands made for this portfolio.** They are not affiliated with any company or product of the same or a similar name. The Wawel Dragon is a public-domain folk legend. The Ermine Tea ad starts from a scan of *Lady with an Ermine* by Leonardo da Vinci (public domain, Wikimedia Commons). It is not affiliated with or endorsed by the National Museum in Kraków, which holds the painting. Qwen3-TTS has no Polish voice, so the Polish version uses only the sung jingle. The models are the Part 2 ones listed in [MODELS.md](MODELS.md).
+Every end card says "AI-generated · Made in ComfyUI". **Lumen, Smocza Iskra, Ermine Tea and Forest Pals / Leśne Ludki are fictional brands made for this portfolio.** They are not affiliated with any company or product of the same or a similar name. The Wawel Dragon is a public-domain folk legend. The Ermine Tea ad starts from a scan of *Lady with an Ermine* by Leonardo da Vinci (public domain, Wikimedia Commons). It is not affiliated with or endorsed by the National Museum in Kraków, which holds the painting. Qwen3-TTS has no Polish voice, so the Polish version uses only the sung jingle. The models are listed in [MODELS.md](MODELS.md) (FLUX.2 [klein] 4B in Part 1; Qwen3-TTS, ACE-Step 1.5 and LTX-2 in Part 2).
 
 ## What's in this repo
 
@@ -186,9 +186,9 @@ Seeds are fixed, but results can still differ slightly between GPUs, drivers and
 
 ## Compliance and licences
 
-- **AI labelling:** media files are marked as AI-generated in their metadata, and every page of the PDF shows the models used. Do not remove these notes when you share the files.
-- **No real people shown:** no real person's face or voice appears in the published media. The voices in projects 15 and 17 were designed from text descriptions, not cloned. The dance and martial-arts transfers (projects 14 and 24) took only the movement from the tutorials' reference clips, which are not published here.
-- **Model licences:** some models used in Parts 2 and 3 are non-commercial or research-only (see [MODELS.md](MODELS.md)). That is why all media here are CC BY-NC 4.0 and serve as a portfolio and model evaluation, not as assets for commercial use. In client work I use only models whose licence allows it.
+- **AI labelling:** media files are marked as AI-generated in their metadata, and the Part 4 ads also say so on screen. Do not remove these notes when you share the files.
+- **No real people shown:** no living person's face or voice appears in the published media; the only real portrait is the public-domain painting in project 25. The voices in projects 15 and 25 were designed from text descriptions, not cloned. The dance and martial-arts transfers (projects 14 and 24) took only the movement from the tutorials' reference clips, which are not published here.
+- **Model licences:** some models used in Parts 2–4 are non-commercial or research-only (see [MODELS.md](MODELS.md)). That is why all media here are CC BY-NC 4.0 and serve as a portfolio and model evaluation, not as assets for commercial use. In client work I use only models whose licence allows it.
 - **Third-party material:** the Pixaroma tutorial workflows and the reference motion clips are not included and remain their authors' property.
 - **Personal data:** the repository holds no personal data beyond the author's pen name.
 
