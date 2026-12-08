@@ -6,7 +6,7 @@ Selected work by **Matthew Flake**, made in **ComfyUI**.
 - **Part 2 (projects 13–19):** motion, sound and model comparisons, generated on one rented NVIDIA A40 (48 GB) on RunPod, with custom nodes. The heroes are the same characters and products as in Part 1.
 - **Part 3 (projects 20–24):** the models released in the second half of 2026 (3D from one image, new edit models, MiniMax H3 video), tested on the same A40 with the same cast.
 
-📄 **[Download the PDF](matthew-flake-portfolio-2026.pdf)** (27 pages, 1920 × 1080)
+📄 **[Download the PDF](matthew-flake-portfolio-2026.pdf)** (28 pages, 1920 × 1080: the 27 project pages and a last page that links every clip, voice line, music track and 3D model)
 
 ![Cover](pages/01_cover.png)
 
@@ -108,7 +108,7 @@ FLUX.2 [klein] 9B: a decal taken from a second image, a masked inpaint that adds
 ![Reference edits](pages/21_reference_edits.png)
 
 ### 19 · One brief, many models
-Similar game-ad briefs through eight image models (SD 1.5, Z-Image fp8/GGUF, FLUX.1 and Qwen-Image in Nunchaku 4-bit, FLUX.2 [klein] 4B/9B) and four upscalers, with measured A40 times.
+Similar game-ad briefs through eight model setups of six image models (SD 1.5; Z-Image-Turbo as fp8 AIO, fp8 split and GGUF Q4; FLUX.1 and Qwen-Image in Nunchaku 4-bit; FLUX.2 [klein] 4B and 9B) and four upscalers, with measured A40 times.
 
 ![Models and upscalers](pages/22_models_upscale.png)
 
@@ -148,9 +148,9 @@ SCAIL 2 transfers a dance onto the courier (my prompt). MiniMax H3 animates Nova
 | Folder | Contents |
 |---|---|
 | [`images/`](images) | The 34 Part 1 source images, 18 Part 2 stills (35–52) and 17 Part 3 stills (53–69), full resolution, including the three rejected first versions shown on the process page. Part 1 PNGs carry their own workflow; Part 2 and 3 PNGs carry the API-format prompt they were made with. |
-| [`workflows/images/`](workflows/images) | One API-format workflow per image (prompt, seed, sampler settings) |
-| [`workflows/pages/`](workflows/pages) | The page-layout workflows (EmptyImage, LoadImage, ImageScale, TextOverlay, ImageCompositeMasked) |
-| [`pages/`](pages) | All 27 finished pages |
+| [`workflows/images/`](workflows/images) | One API-format workflow per Part 1 image (prompt, seed, sampler settings). Parts 2 and 3 used the Pixaroma tutorial workflows, which are not included; their PNGs carry the API prompt instead |
+| [`workflows/pages/`](workflows/pages) | The page-layout workflows for pages 1–15 (EmptyImage, LoadImage, ImageScale, TextOverlay, ImageCompositeMasked). Pages 16–28 were laid out with a short Pillow script in the same style |
+| [`pages/`](pages) | All 28 pages: 27 project pages and the media index |
 | [`video/`](video), [`audio/`](audio), [`gifs/`](gifs) | Part 2 clips (MP4 with sound), voice lines and music (MP3), Part 3 clips (MP4, picture only), GIF previews |
 | [`3d/`](3d) | Part 3 models (GLB): the TRELLIS.2 tank with PBR textures and the Pixal3D diffuser |
 | [`TESTED.md`](TESTED.md) | Hardware, software, measured timings and the test results, including what failed |
@@ -160,7 +160,8 @@ SCAIL 2 transfers a dance onto the courier (my prompt). MiniMax H3 animates Nova
 
 1. Download the models listed in [MODELS.md](MODELS.md) into the usual ComfyUI model folders.
 2. Workflows that load an image (reference scenes and page layouts) expect the files from `images/` in `ComfyUI/input/`. Copy them there first.
-3. Load a JSON from `workflows/` with *Workflow → Open*, or drag the matching PNG onto the canvas, then queue it. Where I generated a batch of candidates, the workflow ends with `ImageFromBatch` set to the image I picked.
+3. Part 1: load a JSON from `workflows/` with *Workflow → Open*, or drag the matching PNG onto the canvas, then queue it. Where I generated a batch of candidates, the workflow ends with `ImageFromBatch` set to the image I picked.
+4. Parts 2 and 3: drag the PNG onto the canvas to load the API prompt it was made with. These graphs need the custom nodes and models listed in [TESTED.md](TESTED.md) and [MODELS.md](MODELS.md).
 
 Seeds are fixed, but results can still differ slightly between GPUs, drivers and ComfyUI versions.
 

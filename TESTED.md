@@ -1,6 +1,6 @@
-# Tested on
+# Part 1: local run
 
-Everything in this repository was generated and laid out on the same machine I used for the workflows in both books.
+Part 1 (projects 01–12, pages 1–15) was generated and laid out on the same machine I used for the workflows in both books. Parts 2 and 3 ran in the cloud; see their sections below.
 
 | | |
 |---|---|
@@ -9,7 +9,7 @@ Everything in this repository was generated and laid out on the same machine I u
 | GPU | NVIDIA GeForce RTX 5060, 8 GB VRAM |
 | OS | Windows 11, 64-bit |
 | ComfyUI | 0.39 (portable install), Python 3.12 |
-| Custom nodes | none: every workflow here uses core nodes only |
+| Custom nodes | none: every Part 1 workflow uses core nodes only |
 
 ## Measured times
 
@@ -136,6 +136,7 @@ First run of each job, model loading included.
 - The Pixaroma *Load 3D* node takes its image from the browser's 3D viewport, so the "3D model to image" workflow cannot run through the API alone.
 - The page images are rendered from the GLB files with a small software renderer, because the cloud machine was already shut down.
 - The cover's hardware line was updated by hand for Parts 2 and 3; the cover workflow in `workflows/pages/` still has the Part 1 text.
+- In December 2026 page 15 (Setup & method) was rebuilt to cover all three parts, and page 28 was added with links to every clip, voice line, music track and 3D model. Both were laid out with the same Pillow script as pages 16–27, so `workflows/pages/15_setup_method.json` now describes the earlier Part 1 version of that page.
 
 # Test results
 
