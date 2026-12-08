@@ -132,6 +132,7 @@ First run of each job, model loading included.
 - TRELLIS.2 with the tutorial's 700k-face target spent over 40 minutes in the CPU UV unwrap and hit the time limit. With 150k faces it finished in 18.5 minutes.
 - The SCAIL 2 video loader refused the clip when ComfyUI already held other models in RAM (the container limit is 50 GB). It passed after a ComfyUI restart.
 - Pixal3D multi-view: I used a mirrored side view as the "right" view, which gave the tank a second gun. A true right-side view is needed.
+- Qwen-Image 2.1 team shot (6 references): every face held, but two outfits drifted. Fergus's reference shows only his face, so the model dressed him in Nova's yellow coat, olive trousers and red boots; the second Nova reference (the greenhouse still) came out in a fur-trimmed coat close to the courier's winter and nomad skins. The tutorial's default prompt also calls three of the six people men, while the cast has one. Next run: full-body references for everyone and a prompt that names each person with their outfit.
 - The Pixaroma *Load 3D* node takes its image from the browser's 3D viewport, so the "3D model to image" workflow cannot run through the API alone.
 - The page images are rendered from the GLB files with a small software renderer, because the cloud machine was already shut down.
 - The cover's hardware line was updated by hand for Parts 2 and 3; the cover workflow in `workflows/pages/` still has the Part 1 text.
