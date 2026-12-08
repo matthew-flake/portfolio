@@ -6,6 +6,8 @@ Selected work by **Matthew Flake**, made in **ComfyUI**.
 - **Part 2 (projects 13–19):** motion, sound and model comparisons, generated on one rented NVIDIA A40 (48 GB) on RunPod, with custom nodes. The heroes are the same characters and products as in Part 1.
 - **Part 3 (projects 20–24):** the models released in the second half of 2026 (3D from one image, new edit models, MiniMax H3 video), tested on the same A40 with the same cast.
 
+> **AI disclosure.** Every image, page, clip, voice line, music track and 3D model in this repository was generated or edited with generative AI models in ComfyUI. The characters, product, vehicles and house are original and do not depict real people. In line with Art. 50 of the EU AI Act, the PNG, MP4 and MP3 files carry a machine-readable "AI-generated content" note in their metadata (PNG `Description`, MP4/MP3 `comment`), next to the workflow or prompt the PNGs already embed. See [Compliance and licences](#compliance-and-licences).
+
 📄 **[Download the PDF](matthew-flake-portfolio-2026.pdf)** (28 pages, 1920 × 1080: the 27 project pages and a last page that links every clip, voice line, music track and 3D model)
 
 ![Cover](pages/01_cover.png)
@@ -164,6 +166,14 @@ SCAIL 2 transfers a dance onto the courier (my prompt). MiniMax H3 animates Nova
 4. Parts 2 and 3: drag the PNG onto the canvas to load the API prompt it was made with. These graphs need the custom nodes and models listed in [TESTED.md](TESTED.md) and [MODELS.md](MODELS.md).
 
 Seeds are fixed, but results can still differ slightly between GPUs, drivers and ComfyUI versions.
+
+## Compliance and licences
+
+- **AI labelling:** media files are marked as AI-generated in their metadata, and every page of the PDF shows the models used. Do not remove these notes when you share the files.
+- **No real people shown:** no real person's face or voice appears in the published media. The voices in projects 15 and 17 were designed from text descriptions, not cloned. The dance and martial-arts transfers (projects 14 and 24) took only the movement from the tutorials' reference clips, which are not published here.
+- **Model licences:** some models used in Parts 2 and 3 are non-commercial or research-only (see [MODELS.md](MODELS.md)). That is why all media here are CC BY-NC 4.0 and serve as a portfolio and model evaluation, not as assets for commercial use. In client work I use only models whose licence allows it.
+- **Third-party material:** the Pixaroma tutorial workflows and the reference motion clips are not included and remain their authors' property.
+- **Personal data:** the repository holds no personal data beyond the author's pen name.
 
 ## Books
 
