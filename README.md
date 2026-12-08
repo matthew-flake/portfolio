@@ -164,16 +164,20 @@ Every end card says "AI-generated · Made in ComfyUI". **Lumen, Smocza Iskra, Er
 
 ## What's in this repo
 
-| Folder | Contents |
+| Where | What you find there |
 |---|---|
+| [`matthew-flake-portfolio-2026.pdf`](matthew-flake-portfolio-2026.pdf) | The portfolio as one PDF: 28 pages for Parts 1–3 (27 project pages and a media index). The Part 4 ads are not in the PDF yet; they are in `video/`. |
+| [`pages/`](pages) | The same 28 pages as separate PNG files |
 | [`images/`](images) | The 34 Part 1 source images, 18 Part 2 stills (35–52) and 17 Part 3 stills (53–69), full resolution, including the three rejected first versions shown on the process page. Part 1 PNGs carry their own workflow; Part 2 and 3 PNGs carry the API-format prompt they were made with. |
-| [`workflows/images/`](workflows/images) | One API-format workflow per Part 1 image (prompt, seed, sampler settings). Parts 2 and 3 used the Pixaroma tutorial workflows, which are not included; their PNGs carry the API prompt instead |
-| [`workflows/pages/`](workflows/pages) | The page-layout workflows for pages 1–15 (EmptyImage, LoadImage, ImageScale, TextOverlay, ImageCompositeMasked). Pages 16–28 were laid out with a short Pillow script in the same style |
-| [`pages/`](pages) | All 28 pages: 27 project pages and the media index |
-| [`video/`](video), [`audio/`](audio), [`gifs/`](gifs) | Part 2 clips (MP4 with sound), voice lines and music (MP3), Part 3 clips (MP4, picture only), Part 4 ads (MP4 with sound), GIF previews |
+| [`video/`](video) | Part 2 clips (`13_`–`17_`, MP4 with sound), Part 3 clips (`24_`, MP4, picture only) and the Part 4 ads (`25_ad_*.mp4`, MP4 with sound) |
+| [`audio/`](audio) | Part 2 voice lines and music (MP3) |
+| [`gifs/`](gifs) | Short GIF previews of the clips, used in this README |
 | [`3d/`](3d) | Part 3 models (GLB): the TRELLIS.2 tank with PBR textures and the Pixal3D diffuser |
+| [`workflows/images/`](workflows/images) | One API-format workflow per Part 1 image (prompt, seed, sampler settings). Parts 2 and 3 used the Pixaroma tutorial workflows, which are not included; their PNGs carry the API prompt instead. The Part 4 ad workflows are not in the repository yet. |
+| [`workflows/pages/`](workflows/pages) | The page-layout workflows for pages 1–15 (EmptyImage, LoadImage, ImageScale, TextOverlay, ImageCompositeMasked). Pages 16–28 were laid out with a short Pillow script in the same style |
 | [`TESTED.md`](TESTED.md) | Hardware, software, measured timings and the test results, including what failed |
 | [`MODELS.md`](MODELS.md) | Model files, where to get them, licences |
+| [`LICENSE`](LICENSE), [`LICENSE-IMAGES.md`](LICENSE-IMAGES.md) | MIT for the workflow files; CC BY-NC 4.0 for all media, and which model terms still apply |
 
 ## Reproducing
 
@@ -181,6 +185,7 @@ Every end card says "AI-generated · Made in ComfyUI". **Lumen, Smocza Iskra, Er
 2. Workflows that load an image (reference scenes and page layouts) expect the files from `images/` in `ComfyUI/input/`. Copy them there first.
 3. Part 1: load a JSON from `workflows/` with *Workflow → Open*, or drag the matching PNG onto the canvas, then queue it. Where I generated a batch of candidates, the workflow ends with `ImageFromBatch` set to the image I picked.
 4. Parts 2 and 3: drag the PNG onto the canvas to load the API prompt it was made with. These graphs need the custom nodes and models listed in [TESTED.md](TESTED.md) and [MODELS.md](MODELS.md).
+5. Part 4: the ads can be watched in `video/`. Their workflows and the assembly script are not published yet, so they cannot be reproduced from this repository.
 
 Seeds are fixed, but results can still differ slightly between GPUs, drivers and ComfyUI versions.
 
