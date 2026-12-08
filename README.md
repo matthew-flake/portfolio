@@ -124,7 +124,7 @@ The tank and the diffuser become textured 3D models: TRELLIS.2 with PBR textures
 ![3D assets](pages/23_3d_assets.png)
 
 ### 21 · Same character, new edit models
-Turnarounds and sheets of Nova and the nomad courier from one reference each (FLUX.2 [klein] 9B, Qwen-Image 2.1, FLUX 3 [klein]), and one team shot built from six references.
+Turnarounds and sheets of Nova and the nomad courier from one reference each (FLUX.2 [klein] 9B, Qwen-Image 2.1, FLUX 3 [klein]), and one team shot built from six references. The sheets stay on model; the team shot does not fully: faces hold, but Fergus took Nova's coat and boots and the second Nova got a fur coat. The page shows it as it came out, and the cause is in [TESTED.md](TESTED.md).
 
 ![Character consistency](pages/24_character_consistency.png)
 
