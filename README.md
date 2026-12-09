@@ -5,6 +5,9 @@ Selected work by **Matthew Flake**, made in **ComfyUI**.
 - **Part 1 (projects 01–12):** still images, generated and laid out on a single local machine with an 8 GB GPU, core nodes only. The page layout is a ComfyUI workflow too.
 - **Part 2 (projects 13–19):** motion, sound and model comparisons, generated on one rented NVIDIA A40 (48 GB) on RunPod, with custom nodes. The heroes are the same characters and products as in Part 1.
 - **Part 3 (projects 20–24):** the models released in the second half of 2026 (3D from one image, new edit models, MiniMax H3 video), tested on the same A40 with the same cast.
+- **Part 4 (project 25):** four complete 15-second ads (five files, one in two languages), from voice-over and music to keyframes, shots and the end card, all generated in ComfyUI and assembled with a script.
+
+> **AI disclosure.** Every image, page, clip, voice line, music track and 3D model in this repository was generated or edited with generative AI models in ComfyUI. The characters, products, vehicles and house are original and do not depict real people. The only exception is the public-domain painting *Lady with an Ermine* used in project 25. In line with Art. 50 of the EU AI Act, the PNG, MP4 and MP3 files carry a machine-readable "AI-generated content" note in their metadata (PNG `Description`, MP4/MP3 `comment`), next to the workflow or prompt the PNGs already embed. See [Compliance and licences](#compliance-and-licences).
 
 📄 **[Download the PDF](matthew-flake-portfolio-2026.pdf)** (28 pages, 1920 × 1080: the 27 project pages and a last page that links every clip, voice line, music track and 3D model)
 
@@ -143,18 +146,38 @@ SCAIL 2 transfers a dance onto the courier (my prompt). MiniMax H3 animates Nova
 
 ![Cast in motion](pages/27_cast_in_motion.png)
 
+## Part 4: 15-second ads
+
+![Lumen](gifs/25_ad_lumen.gif) ![Smocza Iskra](gifs/25_ad_smocza_iskra.gif) ![Ermine Tea](gifs/25_ad_ermine_tea.gif) ![Forest Pals](gifs/25_ad_forest_pals_en.gif)
+
+### 25 · Four ads, one pipeline
+Each ad runs the same chain: a voice-over designed from a text description (Qwen3-TTS VoiceDesign) or a jingle (ACE-Step 1.5), an instrumental track (ACE-Step 1.5), a reference image or character sheet and five keyframes (FLUX.2 [klein] 4B), five 2.92-second shots with sound (LTX-2 19B distilled), and an ffmpeg script that cuts the shots, mixes the audio and adds the end card. 1280 × 720, 25 fps, 15.45 s each.
+
+| Ad | Idea | Voice | Clip |
+|---|---|---|---|
+| Lumen | The diffuser from projects 03 and 16 in a calm morning-to-evening spot | Designed voice (EN) | [MP4](video/25_ad_lumen.mp4) |
+| Smocza Iskra | A spicy product told through the Wawel Dragon legend | Designed voice (EN) | [MP4](video/25_ad_smocza_iskra.mp4) |
+| Ermine Tea | The ermine steps out of *Lady with an Ermine* for a cup of tea | Designed voice (EN) | [MP4](video/25_ad_ermine_tea.mp4) |
+| Forest Pals / Leśne Ludki | Three toy figures (fox, bunny, bear) with a sung jingle | Jingle (EN and PL) | [EN](video/25_ad_forest_pals_en.mp4) · [PL](video/25_ad_lesne_ludki_pl.mp4) |
+
+Every end card says "AI-generated · Made in ComfyUI". **Lumen, Smocza Iskra, Ermine Tea and Forest Pals / Leśne Ludki are fictional brands made for this portfolio.** They are not affiliated with any company or product of the same or a similar name. The Wawel Dragon is a public-domain folk legend. The Ermine Tea ad starts from a scan of *Lady with an Ermine* by Leonardo da Vinci (public domain, Wikimedia Commons). It is not affiliated with or endorsed by the National Museum in Kraków, which holds the painting. Qwen3-TTS has no Polish voice, so the Polish version uses only the sung jingle. The models are listed in [MODELS.md](MODELS.md) (FLUX.2 [klein] 4B in Part 1; Qwen3-TTS, ACE-Step 1.5 and LTX-2 in Part 2).
+
 ## What's in this repo
 
-| Folder | Contents |
+| Where | What you find there |
 |---|---|
+| [`matthew-flake-portfolio-2026.pdf`](matthew-flake-portfolio-2026.pdf) | The portfolio as one PDF: 28 pages for Parts 1–3 (27 project pages and a media index). The Part 4 ads are not in the PDF yet; they are in `video/`. |
+| [`pages/`](pages) | The same 28 pages as separate PNG files |
 | [`images/`](images) | The 34 Part 1 source images, 18 Part 2 stills (35–52) and 17 Part 3 stills (53–69), full resolution, including the three rejected first versions shown on the process page. Part 1 PNGs carry their own workflow; Part 2 and 3 PNGs carry the API-format prompt they were made with. |
-| [`workflows/images/`](workflows/images) | One API-format workflow per Part 1 image (prompt, seed, sampler settings). Parts 2 and 3 used the Pixaroma tutorial workflows, which are not included; their PNGs carry the API prompt instead |
-| [`workflows/pages/`](workflows/pages) | The page-layout workflows for pages 1–15 (EmptyImage, LoadImage, ImageScale, TextOverlay, ImageCompositeMasked). Pages 16–28 were laid out with a short Pillow script in the same style |
-| [`pages/`](pages) | All 28 pages: 27 project pages and the media index |
-| [`video/`](video), [`audio/`](audio), [`gifs/`](gifs) | Part 2 clips (MP4 with sound), voice lines and music (MP3), Part 3 clips (MP4, picture only), GIF previews |
+| [`video/`](video) | Part 2 clips (`13_`–`17_`, MP4 with sound), Part 3 clips (`24_`, MP4, picture only) and the Part 4 ads (`25_ad_*.mp4`, MP4 with sound) |
+| [`audio/`](audio) | Part 2 voice lines and music (MP3) |
+| [`gifs/`](gifs) | Short GIF previews of the clips, used in this README |
 | [`3d/`](3d) | Part 3 models (GLB): the TRELLIS.2 tank with PBR textures and the Pixal3D diffuser |
+| [`workflows/images/`](workflows/images) | One API-format workflow per Part 1 image (prompt, seed, sampler settings). Parts 2 and 3 used the Pixaroma tutorial workflows, which are not included; their PNGs carry the API prompt instead. The Part 4 ad workflows are not in the repository yet. |
+| [`workflows/pages/`](workflows/pages) | The page-layout workflows for pages 1–15 (EmptyImage, LoadImage, ImageScale, TextOverlay, ImageCompositeMasked). Pages 16–28 were laid out with a short Pillow script in the same style |
 | [`TESTED.md`](TESTED.md) | Hardware, software, measured timings and the test results, including what failed |
 | [`MODELS.md`](MODELS.md) | Model files, where to get them, licences |
+| [`LICENSE`](LICENSE), [`LICENSE-IMAGES.md`](LICENSE-IMAGES.md) | MIT for the workflow files; CC BY-NC 4.0 for all media, and which model terms still apply |
 
 ## Reproducing
 
@@ -162,8 +185,17 @@ SCAIL 2 transfers a dance onto the courier (my prompt). MiniMax H3 animates Nova
 2. Workflows that load an image (reference scenes and page layouts) expect the files from `images/` in `ComfyUI/input/`. Copy them there first.
 3. Part 1: load a JSON from `workflows/` with *Workflow → Open*, or drag the matching PNG onto the canvas, then queue it. Where I generated a batch of candidates, the workflow ends with `ImageFromBatch` set to the image I picked.
 4. Parts 2 and 3: drag the PNG onto the canvas to load the API prompt it was made with. These graphs need the custom nodes and models listed in [TESTED.md](TESTED.md) and [MODELS.md](MODELS.md).
+5. Part 4: the ads can be watched in `video/`. Their workflows and the assembly script are not published yet, so they cannot be reproduced from this repository.
 
 Seeds are fixed, but results can still differ slightly between GPUs, drivers and ComfyUI versions.
+
+## Compliance and licences
+
+- **AI labelling:** media files are marked as AI-generated in their metadata, and the Part 4 ads also say so on screen. Do not remove these notes when you share the files.
+- **No real people shown:** no living person's face or voice appears in the published media; the only real portrait is the public-domain painting in project 25. The voices in projects 15 and 25 were designed from text descriptions, not cloned. The dance and martial-arts transfers (projects 14 and 24) took only the movement from the tutorials' reference clips, which are not published here.
+- **Model licences:** some models used in Parts 2–4 are non-commercial or research-only (see [MODELS.md](MODELS.md)). That is why all media here are CC BY-NC 4.0 and serve as a portfolio and model evaluation, not as assets for commercial use. In client work I use only models whose licence allows it.
+- **Third-party material:** the Pixaroma tutorial workflows and the reference motion clips are not included and remain their authors' property.
+- **Personal data:** the repository holds no personal data beyond the author's pen name.
 
 ## Books
 
