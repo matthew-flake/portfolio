@@ -13,6 +13,16 @@ Selected work by **Matthew Flake**, made in **ComfyUI**.
 
 ![Cover](pages/01_cover.png)
 
+## How each part was made
+
+| Part | Where it ran | Software | How | Typical time |
+|---|---|---|---|---|
+| **1 · stills (01–12)** | My own PC: Intel Core i5-14400F, 32 GB RAM, NVIDIA RTX 5060 8 GB, Windows 11 | ComfyUI 0.39, core nodes only; Z-Image-Turbo and FLUX.2 [klein] 4B in fp8 | One workflow per image, queued through the ComfyUI API; every image checked by eye, rejected ones regenerated; pages laid out in ComfyUI | ~16 s per image (Z-Image-Turbo), ~7–9.5 s (FLUX.2 [klein] 4B) |
+| **2 · motion and sound (13–19)** | Rented cloud GPU: NVIDIA A40 48 GB, 50 GB RAM, on RunPod (on demand) | ComfyUI 0.45 (RunPod template), PyTorch 2.10; Wan 2.2, InfiniteTalk, LTX-2, Qwen3-TTS, ACE-Step and others | Pixaroma tutorial workflows with my prompts and my Part 1 images as inputs, queued one by one by my API test runner; voices and music made first and fed into later jobs | 83 s for a 3 s Wan 2.2 clip, 103 s for a 4.8 s LTX-2 clip with sound, 21 s for ~11 s of speech |
+| **3 · new models (20–24)** | The same A40 on RunPod, December 2026 | ComfyUI updated on 7 December 2026; TRELLIS.2, Pixal3D, FLUX 3 [klein], Qwen-Image 2.1, Krea 2, MiniMax H3 and others | Pixaroma tutorial workflows with my Part 1 images as references; most prompts are the tutorials' defaults (marked on each page) | 58 s for an image edit, 5–6 min for a 3D model, 3–14 min for a MiniMax H3 clip |
+
+Hardware, settings, every measured time and every failed job are in [TESTED.md](TESTED.md). Pages 16–28 were laid out with a short Pillow script after the cloud machine was shut down.
+
 ## Projects
 
 ### 01 · Stylised character pipeline
