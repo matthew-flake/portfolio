@@ -1,0 +1,197 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "flux2\\flux-2-klein-base-4b-fp8.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "zimage\\qwen_3_4b.safetensors",
+   "type": "flux2",
+   "device": "default"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "flux\\flux2-vae.safetensors"
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "Change only the leather colour of the handbag to a warm cognac brown with a subtle natural grain. The round clasp and the strap hardware stay polished warm gold metal exactly as in the image, not silver, not chrome. Keep the exact shape, proportions, both handles, the shoulder strap, camera angle, lighting, shadow and the seamless white background identical. Change nothing else. Photorealistic studio packshot.",
+   "clip": [
+    "2",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "2",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "EmptyFlux2LatentImage",
+  "inputs": {
+   "width": 1024,
+   "height": 1024,
+   "batch_size": 1
+  }
+ },
+ "11": {
+  "class_type": "Flux2Scheduler",
+  "inputs": {
+   "steps": 12,
+   "width": 1024,
+   "height": 1024
+  }
+ },
+ "12": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "cfg": 4.0,
+   "model": [
+    "1",
+    0
+   ],
+   "positive": [
+    "103",
+    0
+   ],
+   "negative": [
+    "104",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "14": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 20262122
+  }
+ },
+ "15": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "14",
+    0
+   ],
+   "guider": [
+    "12",
+    0
+   ],
+   "sampler": [
+    "13",
+    0
+   ],
+   "sigmas": [
+    "11",
+    0
+   ],
+   "latent_image": [
+    "10",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "15",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "17": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "filename_prefix": "portfolio5/78c_bag_cognac_v3",
+   "images": [
+    "16",
+    0
+   ]
+  }
+ },
+ "100": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "portfolio5/74_bag_packshot_00001_.png [output]"
+  },
+  "is_changed": [
+   "eed93e6f375f20791f7399959bcc7c4edde90e99b55642e869a85c2472f417bb"
+  ]
+ },
+ "101": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": 1.0,
+   "resolution_steps": 16,
+   "image": [
+    "100",
+    0
+   ]
+  }
+ },
+ "102": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "101",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "103": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "5",
+    0
+   ],
+   "latent": [
+    "102",
+    0
+   ]
+  }
+ },
+ "104": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "6",
+    0
+   ],
+   "latent": [
+    "102",
+    0
+   ]
+  }
+ }
+}

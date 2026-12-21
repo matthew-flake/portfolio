@@ -154,3 +154,36 @@ Errors that remain:
 - **EP33 5, FLUX.2 [klein] 9B "3D model to image":** needs the browser's 3D viewport (see notes).
 
 Fixed during the runs: shifted widget values after node updates (RMBG, SDMatte, SAM3, Qwen3-TTS), a memory check in AudioReact and SCAIL 2, missing audio tracks on input clips, a gated FLUX 3 [klein] repository, and time limits for QwenVL and TRELLIS.2.
+
+# Part 5: fashion and product (local run, 21 December 2026)
+
+Same PC as Part 1 (RTX 5060 8 GB, 32 GB RAM, Windows 11, ComfyUI 0.39 Easy-Install), core nodes only. Jobs were queued through the ComfyUI API one at a time; memory was freed with `/free` between the Z-Image and the FLUX.2 [klein] jobs.
+
+## Measured times
+
+| Job | Model | Steps | References | Time per image |
+|---|---|---|---|---|
+| Model photo, four packshots | Z-Image-Turbo fp8 | 8 | – | 17.2–21.8 s (first one includes model load) |
+| Try-on: model + garment | FLUX.2 [klein] 4B base fp8, CFG 4 | 12 | 2 | 70.0–73.0 s |
+| Try-on with a fabric close-up as a third reference | same | 12 | 3 | 106.8 s |
+| Colourway, café scene, street scene | same | 12 | 1 | 38.9–40.8 s |
+| The two saved workflows, re-run from the ComfyUI interface with a new seed | same | 12 | 2 / 1 | 70.8 s / 40.8 s |
+
+## Quality check
+
+`tools/qc_part5.py` measures four things (results in `tools/qc_part5_results.json`):
+
+| Check | Method | Kept images |
+|---|---|---|
+| Face identity | SSIM of the face crop of the base photo (OpenCV face detector, box padded 25 %), matched in each try-on within ±40 px | 0.86 (coat), 0.91 (cardigan), 0.89 (dress) |
+| Garment colour | CIEDE2000 between median Lab of a packshot patch and a patch on the worn garment | 4.5 (coat), 3.3 (cardigan), 3.5 (dress) |
+| Product shape | IoU of the bag silhouette (pixels away from the background colour) against the original packshot | 0.99 (cognac), 0.99 (olive), 0.93 (cream) |
+| Hardware colour | median Lab b* of the clasp | original 20.8; cognac 15.3, olive 14.4, cream 21.6 |
+
+## Notes
+
+- Garment colour depends on where it is measured. On the cardigan a lit panel gives 3.3, a shadowed fold next to the arm 17–28, because folds and shading on a body are darker than a flat lay under even light. The patches are listed in `tools/qc_part5_patches.json`; I measured on lit areas and treat the number as a guide.
+- The coat's brushed, slightly hairy wool came out smooth with a fine woven texture. Describing the surface in the prompt (image 83) added a little texture and cost a bit of face similarity (0.85). Adding a 384 × 384 crop of the fabric as a third reference (image 84) made the model paste the swatch onto the front of the coat as a patch, so it was rejected. I kept the first version. For client work the next step would be a fabric LoRA or a detail pass on the garment only.
+- The gold clasp of the bag turned silver in the cognac and cream versions (b* 4.2 and 17.5; images 85 and 87). Adding "the clasp stays polished warm gold metal, not silver" fixed the cream bag (21.6). The cognac bag moved to 10.8 with the same seed (image 86) and to 15.3 with a new seed (kept as 78): champagne, still paler than the original. The strap hardware on the cognac bag is still silver. For a client I would fix the hardware with a masked inpaint.
+- The packshot prompt asked for a bag with a front flap and one handle; the model drew a tote with two handles and a round clasp. The captions describe what is in the image.
+- Two of the packshots show a dress form instead of a ghost mannequin. That is a normal packshot style, so I kept them.

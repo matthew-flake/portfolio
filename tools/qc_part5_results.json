@@ -1,0 +1,116 @@
+{
+ "face": {
+  "75_model_coat": {
+   "ssim": 0.864,
+   "shift_px": [
+    0,
+    -10
+   ]
+  },
+  "83_process_coat_v2_texture_prompt": {
+   "ssim": 0.849,
+   "shift_px": [
+    0,
+    -10
+   ]
+  },
+  "84_process_coat_v3_fabric_patch": {
+   "ssim": 0.848,
+   "shift_px": [
+    0,
+    -10
+   ]
+  },
+  "76_model_cardigan": {
+   "ssim": 0.908,
+   "shift_px": [
+    1,
+    -7
+   ]
+  },
+  "77_model_dress": {
+   "ssim": 0.891,
+   "shift_px": [
+    0,
+    -7
+   ]
+  }
+ },
+ "colour": {
+  "coat_v1": {
+   "dE2000": 4.5,
+   "packshot_Lab": [
+    49.8,
+    13.6,
+    24.3
+   ],
+   "worn_Lab": [
+    45.4,
+    14.3,
+    26.3
+   ]
+  },
+  "coat_v2": {
+   "dE2000": 3.6,
+   "packshot_Lab": [
+    49.8,
+    13.6,
+    24.3
+   ],
+   "worn_Lab": [
+    46.9,
+    14.5,
+    28.7
+   ]
+  },
+  "cardigan": {
+   "dE2000": 3.3,
+   "packshot_Lab": [
+    67.1,
+    -8.0,
+    10.1
+   ],
+   "worn_Lab": [
+    64.4,
+    -8.2,
+    6.9
+   ]
+  },
+  "dress": {
+   "dE2000": 3.5,
+   "packshot_Lab": [
+    41.6,
+    27.9,
+    28.0
+   ],
+   "worn_Lab": [
+    41.6,
+    25.7,
+    21.1
+   ]
+  }
+ },
+ "bag_iou": {
+  "85_process_bag_cognac_v1_silver": 0.991,
+  "86_process_bag_cognac_v2": 0.994,
+  "78_bag_cognac": 0.994,
+  "79_bag_olive": 0.991,
+  "87_process_bag_cream_v1_silver": 0.926,
+  "80_bag_cream": 0.929
+ },
+ "face_box": [
+  388,
+  40,
+  153,
+  153
+ ],
+ "clasp_b_star": {
+  "74_bag_packshot": 20.8,
+  "85_process_bag_cognac_v1_silver": 4.2,
+  "86_process_bag_cognac_v2": 10.8,
+  "78_bag_cognac": 15.3,
+  "79_bag_olive": 14.4,
+  "87_process_bag_cream_v1_silver": 17.5,
+  "80_bag_cream": 21.6
+ }
+}
