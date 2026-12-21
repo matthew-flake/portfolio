@@ -72,3 +72,13 @@ Most files are the int8 "convrot" builds published by Comfy-Org; the tutorial wo
 **FLUX 3 [klein] files.** The official Comfy repository is gated, and the cloud machine had no Hugging Face login, so the run used public copies under the same file names: the diffusion model from `rootlocalghost/flux-3-image-klein-int8` (same ComfyUI tensor layout and metadata as the official build) and the text encoder from `unsloth/flux-3-image-klein-FP8`. Both state the FLUX Kommunity License. To reproduce, download the official files after accepting the licence on Hugging Face.
 
 Qwen-Image 2.1 and the FLUX models are shown here as a non-commercial model evaluation, which is also why all media in this repository are CC BY-NC 4.0.
+
+# Part 5 models (local run)
+
+| File | Folder | Use | Licence |
+|---|---|---|---|
+| `z-image\z-image-turbo-fp8-e4m3fn.safetensors`, `zimage\qwen_3_4b.safetensors`, `zimage\ae.safetensors` | `diffusion_models`, `text_encoders`, `vae` | model photo and packshots (images 70–74), same settings as Part 1 | Apache 2.0 |
+| `flux2\flux-2-klein-base-4b-fp8.safetensors` | `models/diffusion_models` | try-ons, colourways and scenes (75–87): the **base** (non-distilled) FLUX.2 [klein] 4B in fp8 | Apache 2.0 |
+| `zimage\qwen_3_4b.safetensors` (type `flux2`), `flux\flux2-vae.safetensors` | `text_encoders`, `vae` | text encoder and VAE for FLUX.2 [klein] 4B | Apache 2.0 / see the Black Forest Labs model card |
+
+Settings for the base model: `Flux2Scheduler` 12 steps, `CFGGuider` cfg 4 with an empty negative prompt, `euler`. Each reference goes through `ImageScaleToTotalPixels` (1 MP) → `VAEEncode` → `ReferenceLatent`, chained on both the positive and the negative conditioning. The distilled 4B file used in Part 1 (4 steps, cfg 1) is faster, but it was not on the machine for this run.

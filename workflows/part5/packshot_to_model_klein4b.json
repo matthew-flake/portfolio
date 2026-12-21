@@ -1,0 +1,1570 @@
+{
+ "id": "8533b899-526a-4f31-8aaf-00bc18901d22",
+ "revision": 0,
+ "last_node_id": 115,
+ "last_link_id": 27,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    380,
+    0
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "title": "Model FLUX.2 [klein] 4B base fp8",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "flux2\\flux-2-klein-base-4b-fp8.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "flux2\\flux-2-klein-base-4b-fp8.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    380,
+    130
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1,
+      2
+     ]
+    }
+   ],
+   "title": "Text encoder Qwen3 4B",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "zimage\\qwen_3_4b.safetensors",
+    "flux2",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "zimage\\qwen_3_4b.safetensors",
+    "type": "flux2",
+    "device": "default"
+   }
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    380,
+    260
+   ],
+   "size": [
+    270,
+    58
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      12,
+      16,
+      23
+     ]
+    }
+   ],
+   "title": "VAE FLUX.2",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "flux\\flux2-vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "flux\\flux2-vae.safetensors"
+   }
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode",
+   "pos": [
+    760,
+    0
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "title": "POLECENIE (opis ubrania z packshotu)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Dress the woman from image 1 in the coat from image 2. The coat must match image 2 exactly: camel-brown wool, double-breasted with six dark brown horn buttons, wide notched lapels, knee length, flap pockets and a self-tie belt, worn closed and belted. She still wears the black leggings and white sneakers from image 1. Keep her face, hairstyle, skin tone, body proportions, pose and camera framing exactly the same as in image 1. Seamless light grey studio background, soft even studio light, full-length e-commerce catalogue photo, photorealistic."
+   ],
+   "widgets_values_named": {
+    "text": "Dress the woman from image 1 in the coat from image 2. The coat must match image 2 exactly: camel-brown wool, double-breasted with six dark brown horn buttons, wide notched lapels, knee length, flap pockets and a self-tie belt, worn closed and belted. She still wears the black leggings and white sneakers from image 1. Keep her face, hairstyle, skin tone, body proportions, pose and camera framing exactly the same as in image 1. Seamless light grey studio background, soft even studio light, full-length e-commerce catalogue photo, photorealistic."
+   }
+  },
+  {
+   "id": 6,
+   "type": "CLIPTextEncode",
+   "pos": [
+    760,
+    330
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "title": "Negatyw (pusty)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   }
+  },
+  {
+   "id": 10,
+   "type": "EmptyFlux2LatentImage",
+   "pos": [
+    1600,
+    0
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "title": "Rozmiar wyniku",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "EmptyFlux2LatentImage"
+   },
+   "widgets_values": [
+    896,
+    1152,
+    1
+   ],
+   "widgets_values_named": {
+    "width": 896,
+    "height": 1152,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 11,
+   "type": "Flux2Scheduler",
+   "pos": [
+    1600,
+    150
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SIGMAS",
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "title": "Kroki (12)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "Flux2Scheduler"
+   },
+   "widgets_values": [
+    12,
+    896,
+    1152
+   ],
+   "widgets_values_named": {
+    "steps": 12,
+    "width": 896,
+    "height": 1152
+   }
+  },
+  {
+   "id": 12,
+   "type": "CFGGuider",
+   "pos": [
+    1600,
+    300
+   ],
+   "size": [
+    270,
+    98
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 4
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 5
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "GUIDER",
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "title": "CFG 4",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "CFGGuider"
+   },
+   "widgets_values": [
+    4
+   ],
+   "widgets_values_named": {
+    "cfg": 4
+   }
+  },
+  {
+   "id": 13,
+   "type": "KSamplerSelect",
+   "pos": [
+    1600,
+    570
+   ],
+   "size": [
+    270,
+    58
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SAMPLER",
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "euler"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "euler"
+   }
+  },
+  {
+   "id": 14,
+   "type": "RandomNoise",
+   "pos": [
+    1600,
+    430
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "noise_seed",
+     "name": "noise_seed",
+     "type": "INT",
+     "widget": {
+      "name": "noise_seed"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "NOISE",
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "title": "Seed",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    291018304459788,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 291018304459788,
+    "control_after_generate": "randomize"
+   }
+  },
+  {
+   "id": 15,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    2000,
+    0
+   ],
+   "size": [
+    212.3638671875,
+    106
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "noise",
+     "name": "noise",
+     "type": "NOISE",
+     "link": 6
+    },
+    {
+     "localized_name": "guider",
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 7
+    },
+    {
+     "localized_name": "sampler",
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 8
+    },
+    {
+     "localized_name": "sigmas",
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 9
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      11
+     ]
+    },
+    {
+     "localized_name": "denoised_output",
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   }
+  },
+  {
+   "id": 16,
+   "type": "VAEDecode",
+   "pos": [
+    2000,
+    300
+   ],
+   "size": [
+    140,
+    46
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 11
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 17,
+   "type": "SaveImage",
+   "pos": [
+    2400,
+    0
+   ],
+   "size": [
+    270,
+    58
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "title": "Zapis",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "Packshot_na_modelke/%date:yyyy-MM-dd%"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "Packshot_na_modelke/%date:yyyy-MM-dd%"
+   }
+  },
+  {
+   "id": 100,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    282.798828125,
+    314
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "choose file to upload",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      14
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "1. ZDJĘCIE MODELKI",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "70_model_base.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "70_model_base.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 101,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    380,
+    560
+   ],
+   "size": [
+    276.4927734375,
+    106
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 14
+    },
+    {
+     "localized_name": "upscale_method",
+     "name": "upscale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "megapixels",
+     "name": "megapixels",
+     "type": "FLOAT",
+     "widget": {
+      "name": "megapixels"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution_steps",
+     "name": "resolution_steps",
+     "type": "INT",
+     "widget": {
+      "name": "resolution_steps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "ImageScaleToTotalPixels"
+   },
+   "widgets_values": [
+    "lanczos",
+    1,
+    16
+   ],
+   "widgets_values_named": {
+    "upscale_method": "lanczos",
+    "megapixels": 1,
+    "resolution_steps": 16
+   }
+  },
+  {
+   "id": 102,
+   "type": "VAEEncode",
+   "pos": [
+    380,
+    690
+   ],
+   "size": [
+    140,
+    46
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "pixels",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 15
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      18,
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 103,
+   "type": "ReferenceLatent",
+   "pos": [
+    1220,
+    400
+   ],
+   "size": [
+    204.134765625,
+    46
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "shape": 7,
+     "type": "LATENT",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 104,
+   "type": "ReferenceLatent",
+   "pos": [
+    1220,
+    600
+   ],
+   "size": [
+    204.134765625,
+    46
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 19
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "shape": 7,
+     "type": "LATENT",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 110,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    420
+   ],
+   "size": [
+    282.798828125,
+    314
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "choose file to upload",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "2. PACKSHOT UBRANIA",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "71_coat_packshot.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "71_coat_packshot.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 111,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    380,
+    820
+   ],
+   "size": [
+    276.4927734375,
+    106
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "localized_name": "upscale_method",
+     "name": "upscale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "megapixels",
+     "name": "megapixels",
+     "type": "FLOAT",
+     "widget": {
+      "name": "megapixels"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution_steps",
+     "name": "resolution_steps",
+     "type": "INT",
+     "widget": {
+      "name": "resolution_steps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "ImageScaleToTotalPixels"
+   },
+   "widgets_values": [
+    "lanczos",
+    1,
+    16
+   ],
+   "widgets_values_named": {
+    "upscale_method": "lanczos",
+    "megapixels": 1,
+    "resolution_steps": 16
+   }
+  },
+  {
+   "id": 112,
+   "type": "VAEEncode",
+   "pos": [
+    380,
+    950
+   ],
+   "size": [
+    140,
+    46
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "pixels",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 22
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      25,
+      27
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 113,
+   "type": "ReferenceLatent",
+   "pos": [
+    1220,
+    820
+   ],
+   "size": [
+    204.134765625,
+    46
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 24
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "shape": 7,
+     "type": "LATENT",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 114,
+   "type": "ReferenceLatent",
+   "pos": [
+    1220,
+    1020
+   ],
+   "size": [
+    204.134765625,
+    46
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 26
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "shape": 7,
+     "type": "LATENT",
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.39.0",
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 115,
+   "type": "Note",
+   "pos": [
+    -460,
+    0
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "CZYTAJ MNIE – Packshot na modelkę (FLUX.2 [klein] 4B, 2 referencje)\n\nCo robi: zakłada ubranie z packshotu (zdjęcie 2) na osobę ze zdjęcia 1. Twarz, fryzura, poza i kadr zostają.\n\nJak używać:\n1. W węźle „1. ZDJĘCIE MODELKI” wybierz zdjęcie osoby w neutralnym stroju (cała sylwetka, jasne tło).\n2. W węźle „2. PACKSHOT UBRANIA” wybierz packshot (manekin, flat lay albo ghost mannequin, białe tło).\n3. W „POLECENIE” opisz ubranie z packshotu: kolor, materiał, guziki, kołnierz, długość. Zostaw zdanie „Keep her face…”.\n4. Queue. Na RTX 5060 8 GB ok. 70 s (12 kroków, CFG 4, 896×1152).\n\nWskazówki z testów (21.12.2026):\n– Krój, guziki, pasek i kolor trzyma dobrze (ΔE 3,5–4,5), twarz SSIM 0,85–0,91.\n– Faktura bywa uproszczona (szczotkowana wełna wychodzi gładka). Dopisanie faktury w poleceniu pomaga tylko trochę.\n– NIE dawaj zbliżenia tkaniny jako trzeciej referencji: model wkleja je jak łatę.\n– Okucia (zapięcia) potrafią zmienić kolor złoty → srebrny: sprawdzaj zbliżenie.\n\nModele: flux2\\flux-2-klein-base-4b-fp8, zimage\\qwen_3_4b (typ flux2), flux\\flux2-vae.\nWyniki oznaczaj jako treść wygenerowaną przez AI (art. 50 AI Act)."
+   ],
+   "widgets_values_named": {
+    "text": "CZYTAJ MNIE – Packshot na modelkę (FLUX.2 [klein] 4B, 2 referencje)\n\nCo robi: zakłada ubranie z packshotu (zdjęcie 2) na osobę ze zdjęcia 1. Twarz, fryzura, poza i kadr zostają.\n\nJak używać:\n1. W węźle „1. ZDJĘCIE MODELKI” wybierz zdjęcie osoby w neutralnym stroju (cała sylwetka, jasne tło).\n2. W węźle „2. PACKSHOT UBRANIA” wybierz packshot (manekin, flat lay albo ghost mannequin, białe tło).\n3. W „POLECENIE” opisz ubranie z packshotu: kolor, materiał, guziki, kołnierz, długość. Zostaw zdanie „Keep her face…”.\n4. Queue. Na RTX 5060 8 GB ok. 70 s (12 kroków, CFG 4, 896×1152).\n\nWskazówki z testów (21.12.2026):\n– Krój, guziki, pasek i kolor trzyma dobrze (ΔE 3,5–4,5), twarz SSIM 0,85–0,91.\n– Faktura bywa uproszczona (szczotkowana wełna wychodzi gładka). Dopisanie faktury w poleceniu pomaga tylko trochę.\n– NIE dawaj zbliżenia tkaniny jako trzeciej referencji: model wkleja je jak łatę.\n– Okucia (zapięcia) potrafią zmienić kolor złoty → srebrny: sprawdzaj zbliżenie.\n\nModele: flux2\\flux-2-klein-base-4b-fp8, zimage\\qwen_3_4b (typ flux2), flux\\flux2-vae.\nWyniki oznaczaj jako treść wygenerowaną przez AI (art. 50 AI Act)."
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   2,
+   0,
+   6,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   1,
+   0,
+   12,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   113,
+   0,
+   12,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   5,
+   114,
+   0,
+   12,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   6,
+   14,
+   0,
+   15,
+   0,
+   "NOISE"
+  ],
+  [
+   7,
+   12,
+   0,
+   15,
+   1,
+   "GUIDER"
+  ],
+  [
+   8,
+   13,
+   0,
+   15,
+   2,
+   "SAMPLER"
+  ],
+  [
+   9,
+   11,
+   0,
+   15,
+   3,
+   "SIGMAS"
+  ],
+  [
+   10,
+   10,
+   0,
+   15,
+   4,
+   "LATENT"
+  ],
+  [
+   11,
+   15,
+   0,
+   16,
+   0,
+   "LATENT"
+  ],
+  [
+   12,
+   3,
+   0,
+   16,
+   1,
+   "VAE"
+  ],
+  [
+   13,
+   16,
+   0,
+   17,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   100,
+   0,
+   101,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   101,
+   0,
+   102,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   3,
+   0,
+   102,
+   1,
+   "VAE"
+  ],
+  [
+   17,
+   5,
+   0,
+   103,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   102,
+   0,
+   103,
+   1,
+   "LATENT"
+  ],
+  [
+   19,
+   6,
+   0,
+   104,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   20,
+   102,
+   0,
+   104,
+   1,
+   "LATENT"
+  ],
+  [
+   21,
+   110,
+   0,
+   111,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   111,
+   0,
+   112,
+   0,
+   "IMAGE"
+  ],
+  [
+   23,
+   3,
+   0,
+   112,
+   1,
+   "VAE"
+  ],
+  [
+   24,
+   103,
+   0,
+   113,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   25,
+   112,
+   0,
+   113,
+   1,
+   "LATENT"
+  ],
+  [
+   26,
+   104,
+   0,
+   114,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   27,
+   112,
+   0,
+   114,
+   1,
+   "LATENT"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.45,
+   "offset": [
+    500,
+    100
+   ]
+  }
+ },
+ "version": 0.4
+}

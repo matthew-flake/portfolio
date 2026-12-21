@@ -6,10 +6,11 @@ Selected work by **Matthew Flake**, made in **ComfyUI**.
 - **Part 2 (projects 13–19):** motion, sound and model comparisons, generated on one rented NVIDIA A40 (48 GB) on RunPod, with custom nodes. The heroes are the same characters and products as in Part 1.
 - **Part 3 (projects 20–24):** the models released in the second half of 2026 (3D from one image, new edit models, MiniMax H3 video), tested on the same A40 with the same cast.
 - **Part 4 (project 25):** four complete 15-second ads (five files, one in two languages), from voice-over and music to keyframes, shots and the end card, all generated in ComfyUI and assembled with a script.
+- **Part 5 (projects 26–28):** fashion and product e-commerce on the same local 8 GB GPU: a packshot put on a model, one product in four colourways, lifestyle scenes, and a measured quality check with the rejected versions next to the kept ones.
 
 > **AI disclosure.** Every image, page, clip, voice line, music track and 3D model in this repository was generated or edited with generative AI models in ComfyUI. The characters, products, vehicles and house are original and do not depict real people. The only exception is the public-domain painting *Lady with an Ermine* used in project 25. In line with Art. 50 of the EU AI Act, the PNG, MP4 and MP3 files carry a machine-readable "AI-generated content" note in their metadata (PNG `Description`, MP4/MP3 `comment`), next to the workflow or prompt the PNGs already embed. See [Compliance and licences](#compliance-and-licences).
 
-📄 **[Download the PDF](matthew-flake-portfolio-2026.pdf)** (28 pages, 1920 × 1080: the 27 project pages and a last page that links every clip, voice line, music track and 3D model)
+📄 **[Download the PDF](matthew-flake-portfolio-2026.pdf)** (31 pages, 1920 × 1080: the 27 project pages of Parts 1–3, a page that links every clip, voice line, music track and 3D model, and the three Part 5 pages)
 
 ![Cover](pages/01_cover.png)
 
@@ -20,6 +21,7 @@ Selected work by **Matthew Flake**, made in **ComfyUI**.
 | **1 · stills (01–12)** | My own PC: Intel Core i5-14400F, 32 GB RAM, NVIDIA RTX 5060 8 GB, Windows 11 | ComfyUI 0.39, core nodes only; Z-Image-Turbo and FLUX.2 [klein] 4B in fp8 | One workflow per image, queued through the ComfyUI API; every image checked by eye, rejected ones regenerated; pages laid out in ComfyUI | ~16 s per image (Z-Image-Turbo), ~7–9.5 s (FLUX.2 [klein] 4B) |
 | **2 · motion and sound (13–19)** | Rented cloud GPU: NVIDIA A40 48 GB, 50 GB RAM, on RunPod (on demand) | ComfyUI 0.45 (RunPod template), PyTorch 2.10; Wan 2.2, InfiniteTalk, LTX-2, Qwen3-TTS, ACE-Step and others | Pixaroma tutorial workflows with my prompts and my Part 1 images as inputs, queued one by one by my API test runner; voices and music made first and fed into later jobs | 83 s for a 3 s Wan 2.2 clip, 103 s for a 4.8 s LTX-2 clip with sound, 21 s for ~11 s of speech |
 | **3 · new models (20–24)** | The same A40 on RunPod, December 2026 | ComfyUI updated on 7 December 2026; TRELLIS.2, Pixal3D, FLUX 3 [klein], Qwen-Image 2.1, Krea 2, MiniMax H3 and others | Pixaroma tutorial workflows with my Part 1 images as references; most prompts are the tutorials' defaults (marked on each page) | 58 s for an image edit, 5–6 min for a 3D model, 3–14 min for a MiniMax H3 clip |
+| **5 · fashion and product (26–28)** | My own PC again: RTX 5060 8 GB, 32 GB RAM, December 2026 | ComfyUI 0.39, core nodes only; Z-Image-Turbo fp8 and FLUX.2 [klein] 4B base fp8 | Queued through the ComfyUI API, every image checked by eye and measured with a short OpenCV/scikit-image script (`tools/`); two workflows saved and re-run from the ComfyUI interface | ~17 s per packshot, ~40 s per one-reference edit, ~70 s per try-on with two references |
 
 Hardware, settings, every measured time and every failed job are in [TESTED.md](TESTED.md). Pages 16–28 were laid out with a short Pillow script after the cloud machine was shut down.
 
@@ -172,19 +174,40 @@ Each ad runs the same chain: a voice-over designed from a text description (Qwen
 
 Every end card says "AI-generated · Made in ComfyUI". **Lumen, Smocza Iskra, Ermine Tea and Forest Pals / Leśne Ludki are fictional brands made for this portfolio.** They are not affiliated with any company or product of the same or a similar name. The Wawel Dragon is a public-domain folk legend. The Ermine Tea ad starts from a scan of *Lady with an Ermine* by Leonardo da Vinci (public domain, Wikimedia Commons). It is not affiliated with or endorsed by the National Museum in Kraków, which holds the painting. Qwen3-TTS has no Polish voice, so the Polish version uses only the sung jingle. The models are listed in [MODELS.md](MODELS.md) (FLUX.2 [klein] 4B in Part 1; Qwen3-TTS, ACE-Step 1.5 and LTX-2 in Part 2).
 
+## Part 5: fashion and product
+
+![Packshot to model](pages/29_fashion_packshot_to_model.png)
+
+### 26 · Fashion: packshot to model
+A synthetic model in a plain grey t-shirt and leggings, and three original garments shot as e-commerce packshots (coat on a dress form, cardigan as a flat lay, dress on a dress form). FLUX.2 [klein] 4B takes two reference latents, the model and the packshot, and dresses her in the garment. Face, hair, pose and framing stay (face SSIM 0.86–0.91 against the base photo). The cut, buttons, belt and colour carry over (colour difference CIEDE2000 3.3–4.5 on a lit patch). All prompts are mine.
+
+### 27 · One product, four colourways, two scenes
+An original leather handbag generated once as a packshot, then recoloured to cognac, olive and cream with the same seed, so the silhouette stays (IoU 0.93–0.99 against the original). The same packshot goes into a café scene, and the coat try-on into an autumn street.
+
+![Colourways](pages/30_product_colourways.png)
+
+### 28 · Quality control: measured, rejected, fixed
+What went wrong and what I did about it. The brushed wool of the coat came out smooth; naming the texture in the prompt helped a little, and a close-up of the fabric as a third reference was pasted onto the coat as a patch, so that version was rejected. The gold clasp of the bag turned silver in two colourways (Lab b* 4.2 against 20.8 in the original); asking for gold hardware fixed the cream bag (21.6) and moved the cognac bag to champagne (15.3). The script, the patch coordinates and the numbers are in [`tools/`](tools).
+
+![Quality control](pages/31_quality_control.png)
+
+Two of the graphs are saved as ready-to-use ComfyUI workflows in [`workflows/part5/`](workflows/part5), with a note (in Polish) on how to use them: *packshot to model* (two references) and *product colourways* (one reference). Both were run again from the ComfyUI interface with a new seed before saving. Copy `70_model_base.png`, `71_coat_packshot.png` and `74_bag_packshot.png` from `images/` into `ComfyUI/input/` first. The API version of every Part 5 image is in `workflows/images/` (70–87), and every PNG carries the prompt it was made with.
+
 ## What's in this repo
 
 | Where | What you find there |
 |---|---|
-| [`matthew-flake-portfolio-2026.pdf`](matthew-flake-portfolio-2026.pdf) | The portfolio as one PDF: 28 pages for Parts 1–3 (27 project pages and a media index). The Part 4 ads are not in the PDF yet; they are in `video/`. |
-| [`pages/`](pages) | The same 28 pages as separate PNG files |
-| [`images/`](images) | The 34 Part 1 source images, 18 Part 2 stills (35–52) and 17 Part 3 stills (53–69), full resolution, including the three rejected first versions shown on the process page. Part 1 PNGs carry their own workflow; Part 2 and 3 PNGs carry the API-format prompt they were made with. |
+| [`matthew-flake-portfolio-2026.pdf`](matthew-flake-portfolio-2026.pdf) | The portfolio as one PDF: 31 pages (27 project pages for Parts 1–3, a media index, and the three Part 5 pages). The Part 4 ads are not in the PDF yet; they are in `video/`. |
+| [`pages/`](pages) | The same 31 pages as separate PNG files |
+| [`images/`](images) | The 34 Part 1 source images, 18 Part 2 stills (35–52), 17 Part 3 stills (53–69), 13 Part 5 images (70–82) and the five Part 5 versions I rejected or replaced (83–87), full resolution, including the three rejected first versions shown on the process page. Part 1 PNGs carry their own workflow; Part 2, 3 and 5 PNGs carry the API-format prompt they were made with. |
 | [`video/`](video) | Part 2 clips (`13_`–`17_`, MP4 with sound), Part 3 clips (`24_`, MP4, picture only) and the Part 4 ads (`25_ad_*.mp4`, MP4 with sound) |
 | [`audio/`](audio) | Part 2 voice lines and music (MP3) |
 | [`gifs/`](gifs) | Short GIF previews of the clips, used in this README |
 | [`3d/`](3d) | Part 3 models (GLB): the TRELLIS.2 tank with PBR textures and the Pixal3D diffuser |
-| [`workflows/images/`](workflows/images) | One API-format workflow per Part 1 image (prompt, seed, sampler settings). Parts 2 and 3 used the Pixaroma tutorial workflows, which are not included; their PNGs carry the API prompt instead. The Part 4 ad workflows are not in the repository yet. |
+| [`workflows/images/`](workflows/images) | One API-format workflow per Part 1 and Part 5 image (prompt, seed, sampler settings). Parts 2 and 3 used the Pixaroma tutorial workflows, which are not included; their PNGs carry the API prompt instead. The Part 4 ad workflows are not in the repository yet. |
+| [`workflows/part5/`](workflows/part5) | The two Part 5 workflows in the normal ComfyUI format, with notes: packshot to model, product colourways |
 | [`workflows/pages/`](workflows/pages) | The page-layout workflows for pages 1–15 (EmptyImage, LoadImage, ImageScale, TextOverlay, ImageCompositeMasked). Pages 16–28 were laid out with a short Pillow script in the same style |
+| [`tools/`](tools) | Part 5 quality check: `qc_part5.py` (face SSIM, garment colour difference, product silhouette IoU, clasp colour), the patch coordinates and the results |
 | [`TESTED.md`](TESTED.md) | Hardware, software, measured timings and the test results, including what failed |
 | [`MODELS.md`](MODELS.md) | Model files, where to get them, licences |
 | [`LICENSE`](LICENSE), [`LICENSE-IMAGES.md`](LICENSE-IMAGES.md) | MIT for the workflow files; CC BY-NC 4.0 for all media, and which model terms still apply |
@@ -216,7 +239,7 @@ I write about ComfyUI under this pen name. The companion workflow packs are publ
 
 ## Licence
 
-- Workflow JSON files in `workflows/`: [MIT](LICENSE)
+- Workflow JSON files in `workflows/` and the script in `tools/`: [MIT](LICENSE)
 - Images, pages, video, audio, GIFs, 3D models and the PDF: [CC BY-NC 4.0](LICENSE-IMAGES.md)
 - The models have their own licences, some of them non-commercial. See [MODELS.md](MODELS.md) before reusing anything commercially.
 

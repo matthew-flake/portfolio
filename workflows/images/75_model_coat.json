@@ -1,0 +1,257 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "flux2\\flux-2-klein-base-4b-fp8.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "zimage\\qwen_3_4b.safetensors",
+   "type": "flux2",
+   "device": "default"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "flux\\flux2-vae.safetensors"
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "Dress the woman from image 1 in the coat from image 2. The coat must match image 2 exactly: camel-brown wool, double-breasted with six dark brown horn buttons, wide notched lapels, knee length, flap pockets and a self-tie belt, worn closed and belted. She still wears the black leggings and white sneakers from image 1. Keep her face, hairstyle, skin tone, body proportions, pose and camera framing exactly the same as in image 1. Seamless light grey studio background, soft even studio light, full-length e-commerce catalogue photo, photorealistic.",
+   "clip": [
+    "2",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "2",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "EmptyFlux2LatentImage",
+  "inputs": {
+   "width": 896,
+   "height": 1152,
+   "batch_size": 1
+  }
+ },
+ "11": {
+  "class_type": "Flux2Scheduler",
+  "inputs": {
+   "steps": 12,
+   "width": 896,
+   "height": 1152
+  }
+ },
+ "12": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "cfg": 4.0,
+   "model": [
+    "1",
+    0
+   ],
+   "positive": [
+    "113",
+    0
+   ],
+   "negative": [
+    "114",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "14": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 20262111
+  }
+ },
+ "15": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "14",
+    0
+   ],
+   "guider": [
+    "12",
+    0
+   ],
+   "sampler": [
+    "13",
+    0
+   ],
+   "sigmas": [
+    "11",
+    0
+   ],
+   "latent_image": [
+    "10",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "15",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "17": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "filename_prefix": "portfolio5/75_model_coat",
+   "images": [
+    "16",
+    0
+   ]
+  }
+ },
+ "100": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "portfolio5/70_model_base_00001_.png [output]"
+  },
+  "is_changed": [
+   "28707d74694c0b473a73a66fc4faab880a158c49b9431ac1aba6ee23a81b60f0"
+  ]
+ },
+ "101": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": 1.0,
+   "resolution_steps": 16,
+   "image": [
+    "100",
+    0
+   ]
+  }
+ },
+ "102": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "101",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "103": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "5",
+    0
+   ],
+   "latent": [
+    "102",
+    0
+   ]
+  }
+ },
+ "104": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "6",
+    0
+   ],
+   "latent": [
+    "102",
+    0
+   ]
+  }
+ },
+ "110": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "portfolio5/71_coat_packshot_00001_.png [output]"
+  },
+  "is_changed": [
+   "329421ae1bf57db4c385feb65f2a21540ad5b0222c7d0b9b68eeb84dd5a033a4"
+  ]
+ },
+ "111": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": 1.0,
+   "resolution_steps": 16,
+   "image": [
+    "110",
+    0
+   ]
+  }
+ },
+ "112": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "111",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "113": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "103",
+    0
+   ],
+   "latent": [
+    "112",
+    0
+   ]
+  }
+ },
+ "114": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "104",
+    0
+   ],
+   "latent": [
+    "112",
+    0
+   ]
+  }
+ }
+}

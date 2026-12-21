@@ -1,0 +1,84 @@
+{
+ "tryons": [
+  "75_model_coat",
+  "83_process_coat_v2_texture_prompt",
+  "84_process_coat_v3_fabric_patch",
+  "76_model_cardigan",
+  "77_model_dress"
+ ],
+ "colour": {
+  "coat_v1": [
+   "71_coat_packshot",
+   [
+    320,
+    820,
+    440,
+    940
+   ],
+   "75_model_coat",
+   [
+    365,
+    540,
+    425,
+    620
+   ]
+  ],
+  "coat_v2": [
+   "71_coat_packshot",
+   [
+    320,
+    820,
+    440,
+    940
+   ],
+   "83_process_coat_v2_texture_prompt",
+   [
+    365,
+    540,
+    425,
+    620
+   ]
+  ],
+  "cardigan": [
+   "72_cardigan_flatlay",
+   [
+    160,
+    520,
+    280,
+    700
+   ],
+   "76_model_cardigan",
+   [
+    470,
+    330,
+    505,
+    400
+   ]
+  ],
+  "dress": [
+   "73_dress_packshot",
+   [
+    300,
+    820,
+    450,
+    960
+   ],
+   "77_model_dress",
+   [
+    365,
+    620,
+    445,
+    700
+   ]
+  ]
+ },
+ "bags": [
+  "85_process_bag_cognac_v1_silver",
+  "86_process_bag_cognac_v2",
+  "78_bag_cognac",
+  "79_bag_olive",
+  "87_process_bag_cream_v1_silver",
+  "80_bag_cream"
+ ],
+ "_note": "Patch boxes are [x0, y0, x1, y1] in pixels of the repo images. Run: python tools/qc_part5.py images tools/qc_part5_patches.json"
+}
